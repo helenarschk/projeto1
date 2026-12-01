@@ -25,11 +25,11 @@
     </a>
     <nav class="main-nav">
       <ul>
-        <li><a href="/">Início</a></li>
-        <li><a href="/curtas">Curtas</a></li>
-        <li><a href="/diretores" class="active">Diretores</a></li>
-        <li><a href="/turmas">Turmas</a></li>
-        <li><a href="/generos">Gêneros</a></li>
+        <li><a href="/site">Início</a></li>
+        <li><a href="/site/curtas">Curtas</a></li>
+        <li><a href="/site/diretores" class="active">Diretores</a></li>
+        <li><a href="/site/turmas">Turmas</a></li>
+        <li><a href="/site/generos">Gêneros</a></li>
         <li><a href="#" class="btn-login" id="btn-open-login">🔑 Entrar</a></li>
       </ul>
     </nav>
@@ -44,41 +44,21 @@
       </div>
     </div>
 
+        <%for (const {id, nome, turma, foto} of Diretores) {%>
+
     <div class="grid-cards">
-      <% Diretores.forEach(diretor => { %>
-        <% const curtasDoDiretor = Curtas.filter(curta => curta.diretor && curta.diretor._id.toString() === diretor._id.toString()) %>
-        <article class="card-ticket">
-          <div class="card-media">
-            <% if (diretor.foto) { %>
-              <img src="<%= diretor.foto %>" alt="Foto de <%= diretor.nome %>">
-            <% } else { %>
-              <div class="card-media-placeholder" aria-hidden="true">Sem imagem</div>
-            <% } %>
-          </div>
-          <div class="card-body">
-            <h2 class="card-title"><%= diretor.nome %></h2>
-            <% if (diretor.turma) { %>
-              <p class="card-info">Turma: <a href="/turmas"><%= diretor.turma.curso %> (<%= diretor.turma.semestreEntrada %>)</a></p>
-            <% } %>
-            <div style="margin-top: 0.5rem;">
-              <strong>🎞️ Curtas dirigidos:</strong>
-              <% if (curtasDoDiretor.length > 0) { %>
-                <ul style="margin-left: 1.2rem; font-size: 0.9rem;">
-                  <% curtasDoDiretor.forEach(curta => { %>
-                    <li><a href="/curtas"><%= curta.titulo %> (<%= curta.anoProducao %>)</a></li>
-                  <% }) %>
-                </ul>
-              <% } else { %>
-                <p class="card-synopsis">Nenhum curta cadastrado para este diretor.</p>
-              <% } %>
-            </div>
-          </div>
-        </article>
-      <% }) %>
-      <% if (Diretores.length === 0) { %>
-        <p class="card-synopsis">Nenhum diretor cadastrado ainda.</p>
-      <% } %>
-    </div>
+      <!-- Diretor -->
+      <article class="card-ticket">
+        <div class="card-media">
+          <img src="<%=foto%>" alt="Foto do diretor <%=nome%>">
+        </div>
+        <div class="card-body">
+          <h2 class="card-title"><%=nome%></h2>
+          <p class="card-info">Turma: <a href="/turmas"><%=turma%></a></p>
+        </div>
+      </article>
+
+<%}%>
   </main>
 
   <footer>

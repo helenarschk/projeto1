@@ -3,11 +3,17 @@ const router = express.Router();
 import controller from '../controllers/controller.js'
 const controle = new controller();
 
-router.get('/', controle.home)
-router.get('/curtas', controle.curtas)
-router.get('/diretores', controle.diretores)
-router.get('/turmas', controle.turmas)
-router.get('/generos', controle.generos)
-router.get('/teste', controle.teste)
-router.post('/formulario', controle.formulario)
+const caminhobase = 'site/'
+
+
+
+router.get('/' , controle.homeAdmin)
+
+
+router.get('/' + caminhobase, controle.home)
+router.get('/' + caminhobase + "curtas", controle.curtas)
+router.get('/' + caminhobase + "diretores", controle.diretores)
+router.get('/' + caminhobase + "generos", controle.generos)
+router.get('/' + caminhobase + "turmas", controle.turmas)
+
 export default router

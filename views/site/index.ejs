@@ -28,11 +28,11 @@
     </a>
     <nav class="main-nav" aria-label="Navegação Principal">
       <ul>
-        <li><a href="/" class="active">Início</a></li>
-        <li><a href="/curtas">Curtas</a></li>
-        <li><a href="/diretores">Diretores</a></li>
-        <li><a href="/turmas">Turmas</a></li>
-        <li><a href="/generos">Gêneros</a></li>
+        <li><a href="/site" class="active">Início</a></li>
+        <li><a href="/site/curtas">Curtas</a></li>
+        <li><a href="/site/diretores">Diretores</a></li>
+        <li><a href="/site/turmas">Turmas</a></li>
+        <li><a href="/site/generos">Gêneros</a></li>
         <li>
           <a href="#" class="btn-login" id="btn-open-login">🔑 Entrar</a>
         </li>
@@ -50,33 +50,37 @@
   <main class="container">
     <h2 class="section-title">🎬 Curtas em Destaque</h2>
 
+            <%for (const {id, titulo, genero, anoProducao, turma, sinopse, diretor, link} of Curtas) {%>
+
+    <!-- Lista de Curtas -->
     <div class="grid-cards">
-      <% Curtas.forEach(curta => { %>
-        <article class="card-ticket">
-          <div class="card-media card-media-placeholder" aria-hidden="true">
-            <% if (curta.genero) { %><span class="badge-genre"><%= curta.genero.nome %></span><% } %>
-            <span class="badge-year"><%= curta.anoProducao %></span>
+      <article class="card-ticket">
+        <div class="card-media">
+          <img src="" alt="Imagem indisponível">
+          <span class="badge-genre"><%=genero != null ? genero.nome : ""%></span>
+          <span class="badge-year"><%=anoProducao%></span>
+        </div>
+        <div class="card-body">
+          <h2 class="card-title"><%=titulo%></h2>
+          <p class="card-info">
+            Direção: <a href="/diretores"><%=diretor%></a> | Turma: <a href="/turmas"><%=turma%></a>
+          </p>
+          <p class="card-synopsis"><%=sinopse%></p>
+          
+          <div style="margin: 1rem 0; padding: 0.8rem; background: var(--beige-film); border-radius: 8px;">
+            <strong>⭐ Avaliação:</strong>  Sem avaliações ainda
+            <br>
+            <strong>💬 Comentários:</strong> Sem comentários ainda
           </div>
-          <div class="card-body">
-            <h3 class="card-title"><%= curta.titulo %></h3>
-            <% if (curta.diretor || curta.turma) { %>
-              <p class="card-info">
-                <% if (curta.diretor) { %>Por <a href="/diretores"><%= curta.diretor.nome %></a><% } %>
-                <% if (curta.diretor && curta.turma) { %> | <% } %>
-                <% if (curta.turma) { %><a href="/turmas"><%= curta.turma.curso %> (<%= curta.turma.semestreEntrada %>)</a><% } %>
-              </p>
-            <% } %>
-            <p class="card-synopsis"><%= curta.sinopse %></p>
-            <div class="card-actions">
-              <a href="<%= curta.link %>" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Assistir curta</a>
-            </div>
+
+          <div class="card-actions">
+            <a href="<%=link%>" target="_blank" class="btn btn-primary">▶ Assistir no YouTube</a>
+            <button class="btn-fav" aria-label="Favoritar">❤️</button>
           </div>
-        </article>
-      <% }) %>
-      <% if (Curtas.length === 0) { %>
-        <p class="card-synopsis">Nenhum curta cadastrado ainda.</p>
-      <% } %>
-    </div>
+        </div>
+      </article>
+
+        <%}%>
   </main>
 
   <!-- Modal de Login/Cadastro -->

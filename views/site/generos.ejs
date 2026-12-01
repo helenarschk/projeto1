@@ -25,11 +25,11 @@
     </a>
     <nav class="main-nav">
       <ul>
-        <li><a href="/">Início</a></li>
-        <li><a href="/curtas">Curtas</a></li>
-        <li><a href="/diretores">Diretores</a></li>
-        <li><a href="/turmas">Turmas</a></li>
-        <li><a href="/generos" class="active">Gêneros</a></li>
+        <li><a href="/site">Início</a></li>
+        <li><a href="/site/curtas">Curtas</a></li>
+        <li><a href="/site/diretores">Diretores</a></li>
+        <li><a href="/site/turmas">Turmas</a></li>
+        <li><a href="/site/generos" class="active">Gêneros</a></li>
         <li><a href="#" class="btn-login" id="btn-open-login">🔑 Entrar</a></li>
       </ul>
     </nav>
@@ -38,31 +38,17 @@
   <main class="container" style="margin-top: 2rem;">
     <h1 class="section-title">🏷️ Gêneros Cinematográficos</h1>
 
+        <%for (const {id, nome} of Generos) {%>
+
     <div class="grid-cards">
-      <% Generos.forEach(genero => { %>
-        <% const curtasDoGenero = Curtas.filter(curta => curta.genero && curta.genero._id.toString() === genero._id.toString()) %>
-        <article class="card-ticket">
-          <div class="card-body">
-            <h2 class="card-title"><%= genero.nome %></h2>
-            <div style="border-top: 1px dashed #CCC; padding-top: 0.8rem; margin-top: 0.5rem;">
-              <strong>Curtas neste gênero:</strong>
-              <% if (curtasDoGenero.length > 0) { %>
-                <ul style="margin-left: 1.2rem; font-size: 0.9rem; margin-top: 0.4rem;">
-                  <% curtasDoGenero.forEach(curta => { %>
-                    <li><a href="/curtas"><%= curta.titulo %></a> (<%= curta.anoProducao %>)</li>
-                  <% }) %>
-                </ul>
-              <% } else { %>
-                <p class="card-synopsis">Nenhum curta cadastrado neste gênero.</p>
-              <% } %>
-            </div>
-          </div>
-        </article>
-      <% }) %>
-      <% if (Generos.length === 0) { %>
-        <p class="card-synopsis">Nenhum gênero cadastrado ainda.</p>
-      <% } %>
-    </div>
+      <!-- Gênero Documentário -->
+      <article class="card-ticket">
+        <div class="card-body" style="background: var(--beige-film);">
+          <h2 class="card-title" style="color: var(--red-cinema);"><%=nome%></h2>
+        </div>
+      </article>
+
+        <%}%>
   </main>
 
   <footer>
